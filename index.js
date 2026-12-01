@@ -26,14 +26,19 @@ app.get('/customers', async (req, res) => {
   }
 });
 
-// search customer by last_name
-app.get('/customers/search/:lastName', async (req, res) => {
+// search customer by first_name or last_name
+app.get('/customers/search/:name', async (req, res) => {
   try {
-    const { lastName } = req.params;
+    const { name } = req.params;
 
-    console.log('Searching for last name:', lastName);
+    console.log('Searching for name:', name);
 
-    const customers = await dao.run('SELECT * FROM CUSTOMER WHERE last_name = ?', [lastName]);
+    const customers = await dao.run(
+      `SELECT * FROM CUSTOMER 
+       WHERE first_name = ? OR last_name = ?`, 
+       [name, name]
+    );
+    
     res.json(customers);
   } catch (err) {
     console.log(err.message);

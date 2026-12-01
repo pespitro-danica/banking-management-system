@@ -81,18 +81,18 @@ async function selectCustomers() {
   }
 }
 
-// search customer by last name
+// search customer by first name or last name
 async function searchCustomer() {
   // read the todo description from input
   const searchBox = document.querySelector('#customer-search');
-  const lastName = searchBox.value;
+  const name = searchBox.value;
 
   //console.log('Search book value:', JSON.stringify(lastName));
 
   // use try... catch... to catch error
   try {
     // connect to heroku, remove localhost:port
-    const response = await fetch(`/customers/search/${lastName}`, {
+    const response = await fetch(`/customers/search/${name}`, {
       // const response = await fetch("/todos", {
       method: 'GET',
       headers: { 'Content-Type': 'application/json' },
@@ -104,6 +104,12 @@ async function searchCustomer() {
   } catch (err) {
     console.log(err.message);
   }
+}
+
+// clear search and display all customers
+function clearCustomerSearch() {
+  document.querySelector('#customer-search').value = '';
+  selectCustomers();
 }
 
 // insert a new customer
