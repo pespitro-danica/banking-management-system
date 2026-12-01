@@ -1,0 +1,531 @@
+// const { response } = require("express");
+
+// set global variable customers
+let customers = [];
+let accounts = [];
+
+// function to set customers
+const setCustomers = (data) => {
+  customers = data;
+};
+
+const setAccounts = (data) => {
+  accounts = data;
+}
+
+// // function edit todo
+// const editTodo = (id) => {
+//   const descrip = todos.filter((todo) => todo.todo_id === id)[0].description;
+//   document.querySelector('#edited-description').value = descrip;
+//   document
+//     .querySelector('#save-edit-description')
+//     .addEventListener('click', function () {
+//       updateTodo(id);
+//     });
+// };
+
+// function to display customers
+const displayCustomers = () => {
+  customers.sort((a, b) => {
+    return a.customer_id - b.customer_id;
+  });
+
+  const customerTable = document.querySelector('#customer-table');
+
+  let tableHTML = '';
+  customers.map((customer) => {
+    const birthDate = new Date(customer.date_of_birth).toLocaleDateString();
+
+    tableHTML += `
+    <tr>
+      <td>${customer.customer_id}</td>
+      <td>${customer.first_name}</td>
+      <td>${customer.last_name}</td>
+      <td>${birthDate}</td>
+      <td>${customer.phone_number}</td>
+      <td>${customer.email}</td>
+      <td>${customer.address}</td>
+      <td>
+      <button
+        class="btn btn-warning"
+        type="button"
+        data-toggle="modal"
+        data-target="#edit-customer-modal"
+        onclick="editCustomer(${customer.customer_id})"
+      >
+        Edit
+      </button>
+      </td>
+    </tr>`;
+  });
+  customerTable.innerHTML = tableHTML;
+};
+
+// select all customers when the code first runs
+console.log('start');
+selectCustomers();
+selectAccounts();
+loadBranches();
+loadCustomers();
+console.log('started');
+
+// The following are async function to select, insert, update and delete todos
+// select all customers
+async function selectCustomers() {
+  // use try... catch... to catch error
+  try {
+    console.log('try to select customers');
+    // GET all todos from "http://localhost:3000/customers"
+    const response = await fetch('http://localhost:3000/customers', {
+      // const response = await fetch("/todos", {
+      method: 'GET',
+      headers: { 'Content-Type': 'application/json' },
+    });
+    // connect to heroku, remove localhost:port
+    // const response = await fetch("/todos")
+    const jsonData = await response.json();
+
+    setCustomers(jsonData);
+    displayCustomers();
+  } catch (err) {
+    console.log(err.message);
+  }
+}
+
+// search customer by last name
+async function searchCustomer() {
+  // read the todo description from input
+  const searchBox = document.querySelector('#customer-search');
+  const lastName = searchBox.value;
+
+  //console.log('Search book value:', JSON.stringify(lastName));
+
+  // use try... catch... to catch error
+  try {
+    // connect to heroku, remove localhost:port
+    const response = await fetch(`/customers/search/${lastName}`, {
+      // const response = await fetch("/todos", {
+      method: 'GET',
+      headers: { 'Content-Type': 'application/json' },
+    });
+    const jsonData = await response.json();
+
+    setCustomers(jsonData);
+    displayCustomers();
+  } catch (err) {
+    console.log(err.message);
+  }
+}
+
+// insert a new customer
+async function insertCustomer() {
+  // read the todo description from input
+  const firstName = document.querySelector('#customer-first-name').value;
+  const lastName = document.querySelector('#customer-last-name').value;
+  const dateOfBirth = document.querySelector('#customer-date-of-birth').value;
+  const phoneNumber = document.querySelector('#customer-phone').value;
+  const email = document.querySelector('#customer-email').value;
+  const address = document.querySelector('#customer-address').value;
+  
+  console.log('insertCustomer called');
+
+  // use try... catch... to catch error
+  try {
+    // insert new todo to "http://localhost:3000/todos", with "POST" method
+    const body = { 
+      first_name: firstName,
+      last_name: lastName,
+      date_of_birth: dateOfBirth,
+      phone_number: phoneNumber,
+      email: email,
+      address: address 
+    };
+
+    console.log(body);
+
+    // connect to heroku, remove localhost:port
+    await fetch('/customers', {
+      // const response = await fetch("/todos", {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    });
+    selectCustomers();
+    document.querySelector('#customer-first-name').value = '';
+    document.querySelector('#customer-last-name').value = '';
+    document.querySelector('#customer-date-of-birth').value = '';
+    document.querySelector('#customer-phone').value = '';
+    document.querySelector('#customer-email').value = '';
+    document.querySelector('#customer-address').value = '';
+  } catch (err) {
+    console.log(err.message);
+  }
+}
+
+// delete a todo by id
+// async function deleteTodo(id) {
+//   try {
+//     // delete a todo from "http://localhost:3000/todos/${id}", with "DELETE" method
+//     // connect to heroku, remove localhost:port
+//     const deleteTodo = await fetch(`http://localhost:3000/todos/${id}`, {
+//       // const deleteTodo = await fetch(`/todos/${id}`, {
+//       method: 'DELETE',
+//     });
+//     const deletedTodo = await deleteTodo.json();
+//     const index = todos.indexOf(deletedTodo);
+//     todos.splice(index, 1);
+//     displayTodos();
+//   } catch (err) {
+//     console.log(err.message);
+//   }
+// }
+
+// update customer info
+const editCustomer = (id) => {
+  console.log('Edit clicked for customer: ', id);
+
+  const customer = customers.find((customer) => customer.customer_id === id);
+
+  document.querySelector('#edit-first-name').value = customer.first_name;
+  document.querySelector('#edit-last-name').value = customer.last_name;
+  
+  const birthDate = customer.date_of_birth.split('T')[0];
+  document.querySelector('#edit-date-of-birth').value = birthDate;
+
+  document.querySelector('#edit-phone').value = customer.phone_number;
+  document.querySelector('#edit-email').value = customer.email;
+  document.querySelector('#edit-address').value = customer.address;
+
+  document.querySelector('#save-customer-changes').addEventListener('click', function () {
+      updateCustomer(id);
+    });
+  // console.log(description);
+  // console.log(id);
+};
+
+// function to update customer info
+async function updateCustomer(id) {
+  console.log('Updating customer:', id);
+
+  // read the todo description from input
+  const firstName = document.querySelector('#edit-first-name').value;
+  const lastName = document.querySelector('#edit-last-name').value;
+  const dateOfBirth = document.querySelector('#edit-date-of-birth').value;
+  const phoneNumber = document.querySelector('#edit-phone').value;
+  const email = document.querySelector('#edit-email').value;
+  const address = document.querySelector('#edit-address').value;
+  
+
+  // use try... catch... to catch error
+  try {
+    // insert new todo to "http://localhost:3000/todos", with "POST" method
+    const body = { 
+      first_name: firstName,
+      last_name: lastName,
+      date_of_birth: dateOfBirth,
+      phone_number: phoneNumber,
+      email: email,
+      address: address 
+    };
+
+    console.log(body);
+
+    // connect to heroku, remove localhost:port
+    await fetch(`/customers/${id}`, {
+      // const response = await fetch("/todos", {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    });
+
+    selectCustomers();
+    document.querySelector('#close-edit-customer').click();
+  } catch (err) {
+    console.log(err.message);
+  }
+}
+
+//select all accounts
+async function selectAccounts() {
+  // use try... catch... to catch error
+  try {
+    console.log('try to select accounts');
+    // GET all todos from "http://localhost:3000/customers"
+    const response = await fetch('http://localhost:3000/accounts', {
+      // const response = await fetch("/todos", {
+      method: 'GET',
+      headers: { 'Content-Type': 'application/json' },
+    });
+    // connect to heroku, remove localhost:port
+    // const response = await fetch("/todos")
+    const jsonData = await response.json();
+
+    setAccounts(jsonData);
+    displayAccounts();
+  } catch (err) {
+    console.log(err.message);
+  }
+}
+
+// function to display accounts
+const displayAccounts = () => {
+  accounts.sort((a, b) => {
+    return a.account_id - b.account_id;
+  });
+
+  const accountTable = document.querySelector('#account-table');
+
+  let tableHTML = '';
+  accounts.map((account) => {
+    const openDate = new Date(account.open_date).toLocaleDateString();
+
+    tableHTML += `
+    <tr>
+      <td>${account.account_id}</td>
+      <td>${account.account_type}</td>
+      <td>${account.balance}</td>
+      <td>${openDate}</td>
+      <td>${account.status}</td>
+      <td>${account.branch_id}</td>
+      <td>${account.customer_id}</td>
+      <td>
+      <button
+        class="btn btn-warning"
+        type="button"
+        data-toggle="modal"
+        data-target="#edit-account-modal"
+        onclick="editAccount(${account.account_id})"
+      >
+        Edit
+      </button>
+      </td>
+    </tr>`;
+  });
+  accountTable.innerHTML = tableHTML;
+};
+
+// update account info
+const editAccount = (id) => {
+  console.log('Edit clicked for account: ', id);
+
+  const account = accounts.find((account) => account.account_id === id);
+  const customer = customers.find((customer) => customer.customer_id === account.customer_id);
+
+  if (account.account_type === 'Checking') {
+    document.querySelector('#edit-checking').checked = true;
+  } else {
+    document.querySelector('#edit-savings').checked = true;
+  }
+
+  document.querySelector('#edit-account-balance').value = account.balance;
+  
+  const openDate = account.open_date.split('T')[0];
+  document.querySelector('#edit-account-open-date').value = openDate;
+
+  document.querySelector('#edit-account-branch-id').value = account.branch_id;
+  document.querySelector('#edit-account-customer-name').value = 
+    customer.first_name + ' ' + customer.last_name;
+
+  document.querySelector('#save-account-changes').addEventListener('click', function () {
+      updateAccount(id);
+    });
+  // console.log(description);
+  // console.log(id);
+};
+
+// function to update account info
+async function updateAccount(id) {
+  console.log('Updating account:', id);
+
+  // read the todo description from input
+  const accountType = document.querySelector('input[name="edit-account-type"]:checked').value;
+  const balance = document.querySelector('#edit-account-balance').value;
+  const status = document.querySelector('#edit-account-status').value;
+  const branchId = document.querySelector('#edit-account-branch-id').value;
+
+  // use try... catch... to catch error
+  try {
+    // insert new todo to "http://localhost:3000/todos", with "POST" method
+    const body = { 
+      account_type: accountType,
+      balance: balance,
+      status: status,
+      branchId: branchId,
+      customer_id: customerId
+    };
+
+    console.log(body);
+
+    // connect to heroku, remove localhost:port
+    await fetch(`/customers/${id}`, {
+      // const response = await fetch("/todos", {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    });
+
+    selectAccounts();
+    document.querySelector('#close-edit-account').click();
+  } catch (err) {
+    console.log(err.message);
+  }
+}
+
+// insert a new account
+async function insertAccount() {
+  console.log('insertAccount called');
+
+  // read the todo description from input
+  const accountType = document.querySelector('input[name="account-type"]:checked').value;
+  const balance = document.querySelector('#account-balance').value;
+  const openDate = document.querySelector('#account-open-date').value;
+  const status = 'Active';
+  const branchId = document.querySelector('#account-branch-id').value;
+  const customerId = document.querySelector('#account-customer-id').value;
+  
+
+  // use try... catch... to catch error
+  try {
+    // insert new todo to "http://localhost:3000/todos", with "POST" method
+    const body = { 
+      account_type: accountType,
+      balance: balance,
+      open_date: openDate,
+      status: status,
+      branch_id: branchId,
+      customer_id: customerId 
+    };
+
+    console.log(body);
+
+    // connect to heroku, remove localhost:port
+    await fetch('/accounts', {
+      // const response = await fetch("/todos", {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    });
+    selectAccounts();
+    document.querySelector('input[name="account-type"]:checked').checked = false;
+    document.querySelector('#account-balance').value = '';
+    document.querySelector('#account-open-date').value = '';
+    //document.querySelector('#account-status').value = '';
+    document.querySelector('#account-branch-id').value = '';
+    document.querySelector('#account-customer-id').value = '';
+  } catch (err) {
+    console.log(err.message);
+  }
+}
+
+// function to load all branches
+async function loadBranches() {
+  // use try... catch... to catch error
+  try {
+    console.log('try to load branches');
+    // GET all todos from "http://localhost:3000/customers"
+    const response = await fetch('/branches', {
+      // const response = await fetch("/todos", {
+      method: 'GET',
+      headers: { 'Content-Type': 'application/json' },
+    });
+    // connect to heroku, remove localhost:port
+    // const response = await fetch("/todos")
+    const branches = await response.json();
+    const branchDropdown = document.querySelector("#account-branch-id");
+    const editBranchDropdown = document.querySelector("#edit-account-branch-id");
+
+    branchDropdown.innerHTML = '<option value="">Select Branch</option>';
+    editBranchDropdown.innerHTML = '<option value="">Select Branch</option>';
+
+    branches.map((branch) => {
+      const option = `
+        <option value="${branch.branch_id}">
+          ${branch.branch_name}
+        </option>
+        `;
+
+        branchDropdown.innerHTML += option;
+        editBranchDropdown.innerHTML += option;
+    });
+
+    // setAccounts(jsonData);
+    // displayAccounts();
+  } catch (err) {
+    console.log(err.message);
+  }
+}
+
+// function to load all customers
+async function loadCustomers() {
+  // use try... catch... to catch error
+  try {
+    console.log('try to load customers');
+    // GET all todos from "http://localhost:3000/customers"
+    const response = await fetch('/customers', {
+      // const response = await fetch("/todos", {
+      method: 'GET',
+      headers: { 'Content-Type': 'application/json' },
+    });
+    // connect to heroku, remove localhost:port
+    // const response = await fetch("/todos")
+    const customers = await response.json();
+    const customerDropdown = document.querySelector("#account-customer-id");
+    const editCustomerDropdown = document.querySelector("#edit-account-customer-id");
+
+    customerDropdown.innerHTML = '<option value="">Select Customer</option>';
+    editCustomerDropdown.innerHTML = '<option value="">Select Customer</option>';
+
+    customers.map((customer) => {
+      const option = `
+        <option value="${customer.customer_id}">
+          ${customer.first_name} ${customer.last_name}
+        </option>
+        `;
+
+        customerDropdown.innerHTML += option;
+        editCustomerDropdown.innerHTML += option;
+    });
+
+    // setAccounts(jsonData);
+    // displayAccounts();
+  } catch (err) {
+    console.log(err.message);
+  }
+}
+
+// function to select all customer accounts
+async function selectCustomerAccounts() {
+  // use try... catch... to catch error
+  try {
+    console.log('try to select customer accounts');
+    // GET all todos from "http://localhost:3000/customers"
+    const response = await fetch('/customer-accounts', {
+      // const response = await fetch("/todos", {
+      method: 'GET',
+      headers: { 'Content-Type': 'application/json' },
+    });
+    // connect to heroku, remove localhost:port
+    // const response = await fetch("/todos")
+    const customerAccounts = await response.json();
+
+    const table = document.querySelector("#customer-account-table");
+
+
+  let tableHTML = '';
+
+  customerAccounts.map((account) => {
+    tableHTML += `
+      <tr>
+        <td>${account.first_name} ${account.last_name}</td>
+        <td>${account.account_id}</td>
+        <td>${account.account_type}</td>
+        <td>${account.balance}</td>
+      </tr>
+    `;
+  });
+
+  table.innerHTML = tableHTML;
+  } catch (err) {
+    console.log(err.message);
+  }
+}

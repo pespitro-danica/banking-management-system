@@ -1,0 +1,251 @@
+const express = require('express');
+const app = express();
+const cors = require('cors');
+
+const AppDAO = require('./DAO');
+// const Repository = require('./Repository');
+// const Todo = require('./model');
+
+app.use(express.static('public'));
+
+// middleware
+app.use(cors());
+app.use(express.json());
+
+//ROUTES
+
+//get all customers
+app.get('/customers', async (req, res) => {
+  try {
+    //console.log('try to fetch');
+    const customers = await dao.run('SELECT * FROM CUSTOMER');
+    //console.log('get all todos ', allTodos);
+    res.json(customers);
+  } catch (err) {
+    console.log(err.message);
+  }
+});
+
+// search customer by last_name
+app.get('/customers/search/:lastName', async (req, res) => {
+  try {
+    const { lastName } = req.params;
+
+    console.log('Searching for last name:', lastName);
+
+    const customers = await dao.run('SELECT * FROM CUSTOMER WHERE last_name = ?', [lastName]);
+    res.json(customers);
+  } catch (err) {
+    console.log(err.message);
+  }
+});
+
+// add a new customer
+app.post('/customers', async (req, res) => {
+  try {
+    const { 
+      first_name,
+      last_name,
+      date_of_birth,
+      phone_number,
+      email,
+      address
+     } = req.body;
+    const newCustomer = await dao.run(
+      `INSERT INTO CUSTOMER (first_name, last_name, date_of_birth, phone_number, email, address)
+      VALUES (?, ?, ?, ?, ?, ?)`,
+      [
+        first_name,
+        last_name,
+        date_of_birth,
+        phone_number,
+        email,
+        address
+      ]
+    );
+
+    console.log('Received customer: ', req.body);
+
+    res.json(newCustomer);
+  } catch (err) {
+    console.log(err.message);
+  }
+});
+
+//update customer info by id
+app.put('/customers/:id', async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { 
+      first_name,
+      last_name,
+      date_of_birth,
+      phone_number,
+      email,
+      address
+     } = req.body;
+
+    const updateCustomer = await dao.run(
+      `UPDATE CUSTOMER SET 
+        first_name = ?,
+        last_name = ?,
+        date_of_birth = ?,
+        phone_number = ?,
+        email = ?,
+        address = ?
+      WHERE customer_id = ?`,
+    [
+      first_name,
+      last_name,
+      date_of_birth,
+      phone_number,
+      email,
+      address,
+      id
+    ]
+    );
+    // console.log("update todo ", updateTodo);
+    res.json(updateCustomer);
+  } catch (err) {
+    console.error(err.message);
+  }
+});
+
+
+//delete a todo by id
+// app.delete('/todos/:id', async (req, res) => {
+//   try {
+//     const { id } = req.params;
+//     const deleteTodo = await todoRepository.deleteTodo(id);
+//     // console.log("delete todo", deleteTodo);
+//     res.json(deleteTodo);
+//   } catch (err) {
+//     console.log(err.message);
+//   }
+// });
+
+// app.get('*', function (req, res) {
+//   path = __dirname + '/public/index.html';
+//   res.sendFile(path);
+// });
+
+// // const todoRepository = new Repository(dao);
+// // todoRepository.createTable();
+
+// get all accounts
+app.get('/accounts', async (req, res) => {
+  try {
+    //console.log('try to fetch');
+    const accounts = await dao.run('SELECT * FROM ACCOUNT');
+    //console.log('get all todos ', allTodos);
+    res.json(accounts);
+  } catch (err) {
+    console.log(err.message);
+  }
+});
+
+// add a new account
+app.post('/accounts', async (req, res) => {
+  try {
+    const { 
+      account_type,
+      balance,
+      open_date,
+      status,
+      branch_id,
+      customer_id
+     } = req.body;
+    const newAccount = await dao.run(
+      `INSERT INTO ACCOUNT (account_type, balance, open_date, status, branch_id, customer_id)
+      VALUES (?, ?, ?, ?, ?, ?)`,
+      [
+        account_type,
+        balance,
+        open_date,
+        status,
+        branch_id,
+        customer_id
+      ]
+    );
+
+    console.log('Received account: ', req.body);
+
+    res.json(newAccount);
+  } catch (err) {
+    console.log(err.message);
+  }
+});
+
+//update account info by id
+app.put('/accounts/:id', async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { 
+      account_type,
+      balance,
+      open_date,
+      status,
+      branch_id,
+      customer_id,
+     } = req.body;
+
+    const updateAccount = await dao.run(
+      `UPDATE ACCOUNT SET 
+        account_type = ?,
+        balance = ?,
+        status = ?,
+        branch_id = ?,
+        customer_id = ?,
+      WHERE account_id = ?`,
+    [
+      account_type,
+      balance,
+      status,
+      branch_id,
+      customer_id,
+      id
+    ]
+    );
+    // console.log("update todo ", updateTodo);
+    res.json(updateAccount);
+  } catch (err) {
+    console.error(err.message);
+  }
+});
+
+// get all branches
+app.get('/branches', async (req, res) => {
+  try {
+    //console.log('try to fetch');
+    const branches = await dao.run('SELECT * FROM BRANCH');
+    //console.log('get all todos ', allTodos);
+    res.json(branches);
+  } catch (err) {
+    console.log(err.message);
+  }
+});
+
+// JOIN view -> customer accounts summary
+app.get('/customer-accounts', async (req, res) => {
+  try {
+    const customerAccounts = await dao.run(
+      `SELECT CUSTOMER.first_name,
+              CUSTOMER.last_name,
+              ACCOUNT.account_id,
+              ACCOUNT.account_type,
+              ACCOUNT.balance
+      FROM CUSTOMER
+      JOIN ACCOUNT
+      ON CUSTOMER.customer_id = ACCOUNT.customer_id`
+    );
+
+    res.json(customerAccounts);
+  } catch (err) {
+    console.log(err.message);
+  }
+});
+
+const dao = new AppDAO();
+app.listen(3000, () => {
+  console.log('server has started on port 3000');
+});
