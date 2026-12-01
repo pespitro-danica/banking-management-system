@@ -1,6 +1,6 @@
 const mysql = require('mysql2');
 const Promise = require('bluebird');
-
+require('dotenv').config();
 class AppDAO {
   constructor() {
     // Set up the database connection
