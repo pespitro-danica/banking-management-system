@@ -24,23 +24,28 @@
     </div>
 
     <!-- Search input box and search button -->
-    <div class="input-group mb-3">
-      <input
-        type="text"
-        class="form-control"
-        placeholder="Search customer by last name"
-        id="customer-search"
-      />
-      <div class="input-group-append">
-        <button class="btn btn-primary" type="button" onclick="searchCustomer()">
-          Search
-        </button>
+     <div class="container mt-3">
+      <div class="input-group mb-3" style="max-width: 600px; margin: 0 auto;">
+        <input
+          type="text"
+          class="form-control"
+          placeholder="Search customer by last name"
+          id="customer-search"
+        />
+        <div class="input-group-append">
+          <button class="btn btn-primary" type="button" onclick="searchCustomer()">
+            Search
+          </button>
+          <button class="btn btn-secondary" type="button" onclick="clearCustomerSearch()">
+            Clear Search
+          </button>
+        </div>
       </div>
-    </div>
+     </div>
     <!-- end of insert form -->
 
     <!-- Button to add a customer -->
-     <div class="mb-3">
+    <div class="text-center mb-3">
       <button class="btn btn-primary mr-2" type="button" data-toggle="modal" data-target="#add-customer-modal">
         Add Customer
       </button>
@@ -58,7 +63,7 @@
       <button class="btn btn-primary" type="button" data-toggle="modal" data-target="#account-summary-modal" onclick="selectAccountSummary()">
         Account Summary Report
       </button>
-      </div>
+    </div>
     <!-- Customer section -->
      <div class="container mt-4">
       <h4>Customers</h4>
