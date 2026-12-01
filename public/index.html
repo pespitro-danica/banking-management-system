@@ -54,6 +54,10 @@
       <button class="btn btn-primary" type="button" data-toggle="modal" data-target="#customer-account-summary-modal" onclick="selectCustomerAccounts()">
         Customer Accounts Summary
       </button>
+    <!-- Button to view account summary -->
+      <button class="btn btn-primary" type="button" data-toggle="modal" data-target="#account-summary-modal" onclick="selectAccountSummary()">
+        Account Summary Report
+      </button>
       </div>
     <!-- Customer section -->
      <div class="container mt-4">
@@ -503,7 +507,7 @@
           </div>
           
           <div class="modal-body">
-            <table class="mb-3">
+            <table class="table text-center">
               <thead>
                 <tr>
                   <th>Customer Name</th>
@@ -513,6 +517,56 @@
                 </tr>
               </thead>
               <tbody id="customer-account-table"></tbody>
+            </table>
+          </div>
+             
+          <div class="modal-footer">
+            <button 
+              type="button"
+              class="btn btn-secondary"
+              data-dismiss="modal"
+            >
+              Close
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- end of model -->
+  </body>
+
+  <!--  Accounts Summary Report modal -->
+    <div
+      class="modal fade"
+      id="account-summary-modal"
+      tabindex="-1"
+      aria-labelledby="accountSummaryLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="accountSummaryLabel">Account Summary Report</h5>
+            <button
+              type="button"
+              class="close"
+              data-dismiss="modal"
+              aria-label="Close"
+            >
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+          
+          <div class="modal-body">
+            <table class="table text-center">
+              <thead>
+                <tr>
+                  <th>Account Type</th>
+                  <th>Number of Accounts</th>
+                  <th>Total Balance</th>
+                </tr>
+              </thead>
+              <tbody id="account-summary-table"></tbody>
             </table>
           </div>
              

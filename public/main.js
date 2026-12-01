@@ -13,17 +13,6 @@ const setAccounts = (data) => {
   accounts = data;
 }
 
-// // function edit todo
-// const editTodo = (id) => {
-//   const descrip = todos.filter((todo) => todo.todo_id === id)[0].description;
-//   document.querySelector('#edited-description').value = descrip;
-//   document
-//     .querySelector('#save-edit-description')
-//     .addEventListener('click', function () {
-//       updateTodo(id);
-//     });
-// };
-
 // function to display customers
 const displayCustomers = () => {
   customers.sort((a, b) => {
@@ -520,6 +509,42 @@ async function selectCustomerAccounts() {
         <td>${account.account_id}</td>
         <td>${account.account_type}</td>
         <td>${account.balance}</td>
+      </tr>
+    `;
+  });
+
+  table.innerHTML = tableHTML;
+  } catch (err) {
+    console.log(err.message);
+  }
+}
+
+// function to select account summary report
+async function selectAccountSummary() {
+  // use try... catch... to catch error
+  try {
+    console.log('try to select account summary');
+    // GET all todos from "http://localhost:3000/customers"
+    const response = await fetch('/account-summary', {
+      // const response = await fetch("/todos", {
+      method: 'GET',
+      headers: { 'Content-Type': 'application/json' },
+    });
+    // connect to heroku, remove localhost:port
+    // const response = await fetch("/todos")
+    const accountSummary = await response.json();
+
+    const table = document.querySelector("#account-summary-table");
+
+
+  let tableHTML = '';
+
+  accountSummary.map((summary) => {
+    tableHTML += `
+      <tr>
+        <td>${summary.account_type}</td>
+        <td>${summary.number_of_accounts}</td>
+        <td>${summary.total_balance}</td>
       </tr>
     `;
   });
