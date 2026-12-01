@@ -245,6 +245,23 @@ app.get('/customer-accounts', async (req, res) => {
   }
 });
 
+// GROUP BY view summary report of accounts
+app.get('/account-summary', async (req, res) => {
+  try {
+    const accountSummary = await dao.run(
+      `SELECT account_type,
+              COUNT(*) AS number_of_accounts,
+              SUM(balance) AS total_balance
+      FROM ACCOUNT
+      GROUP BY account_type;`
+    );
+
+    res.json(accountSummary);
+  } catch (err) {
+    console.log(err.message);
+  }
+});
+
 const dao = new AppDAO();
 app.listen(3000, () => {
   console.log('server has started on port 3000');
