@@ -5,11 +5,11 @@ class AppDAO {
   constructor() {
     // Set up the database connection
     this.connection = mysql.createConnection({
-      host: '127.0.0.1', // Your database host
-      user: 'root', // Your MySQL username
-      password: 'password', // Your MySQL password
-      port: '3306', // Your MySQL port, normally "3306"
-      database: 'banking_system', // Banking Management System database
+      host: process.env.DB_HOST,
+      user: process.env.DB_USER,
+      password: process.env.DB_PASSWORD,
+      database: process.env.DB_NAME,
+      port: Number(process.env.DB_PORT)
     });
     // Connect to the database
     this.connection.connect((err) => {
