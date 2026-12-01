@@ -124,6 +124,31 @@ async function insertCustomer() {
   
   console.log('insertCustomer called');
 
+// new customer input validations
+if (firstName === '' || lastName === '' || email === '') {
+  alert('Please fill in First Name, Last Name, and Email');
+  return;
+}
+
+const dateFormat = /^\d{4}-\d{2}-\d{2}$/;
+const phoneFormat = /^\d{3}-\d{3}-\d{4}$/;
+const emailFormat = /^[\s@]+@[^\s@]+\.[^\s@]+$/;
+
+if (!dateFormat.test(dateOfBirth)) {
+  alert('Date of Birth must be in YYYY-MM-DD format.');
+  return;
+}
+
+if (!phoneFormat.test(phoneNumber)) {
+  alert('Phone Number must be in XXX-XXX-XXXX format.');
+  return;
+}
+
+if (!emailFormat.test(email)) {
+  alert('Please enter a valid email address.');
+  return;
+}
+
   // use try... catch... to catch error
   try {
     // insert new todo to "http://localhost:3000/todos", with "POST" method
@@ -152,28 +177,13 @@ async function insertCustomer() {
     document.querySelector('#customer-phone').value = '';
     document.querySelector('#customer-email').value = '';
     document.querySelector('#customer-address').value = '';
+
+    document.querySelector('#close-add-customer').click();
   } catch (err) {
     console.log(err.message);
   }
 }
 
-// delete a todo by id
-// async function deleteTodo(id) {
-//   try {
-//     // delete a todo from "http://localhost:3000/todos/${id}", with "DELETE" method
-//     // connect to heroku, remove localhost:port
-//     const deleteTodo = await fetch(`http://localhost:3000/todos/${id}`, {
-//       // const deleteTodo = await fetch(`/todos/${id}`, {
-//       method: 'DELETE',
-//     });
-//     const deletedTodo = await deleteTodo.json();
-//     const index = todos.indexOf(deletedTodo);
-//     todos.splice(index, 1);
-//     displayTodos();
-//   } catch (err) {
-//     console.log(err.message);
-//   }
-// }
 
 // update customer info
 const editCustomer = (id) => {
@@ -371,13 +381,40 @@ async function insertAccount() {
   console.log('insertAccount called');
 
   // read the todo description from input
-  const accountType = document.querySelector('input[name="account-type"]:checked').value;
+  const accountTypeInput = document.querySelector('input[name="account-type"]:checked');
   const balance = document.querySelector('#account-balance').value;
   const openDate = document.querySelector('#account-open-date').value;
   const status = 'Active';
   const branchId = document.querySelector('#account-branch-id').value;
   const customerId = document.querySelector('#account-customer-id').value;
   
+  // new account input validation
+  if (accountTypeInput === null) {
+    alert('Please select an account type.')
+    return;
+  }
+
+  if (balance === '' || isNaN(balance) || Number(balance) < 0) {
+    alert('Please select a valid balance.');
+    return;
+  }
+
+  if (openDate === '') {
+    alert('Please enter an open date.');
+    return;
+  }
+
+  if (branchId === '') {
+    alert('Please select a branch.');
+    return;
+  }
+
+  if (customerId === '') {
+    alert('Please select a customer.');
+    return;
+  }
+
+  const accountType = accountTypeInput.value;
 
   // use try... catch... to catch error
   try {
@@ -407,6 +444,8 @@ async function insertAccount() {
     //document.querySelector('#account-status').value = '';
     document.querySelector('#account-branch-id').value = '';
     document.querySelector('#account-customer-id').value = '';
+
+    document.querySelector('#close-add-account').click();
   } catch (err) {
     console.log(err.message);
   }
