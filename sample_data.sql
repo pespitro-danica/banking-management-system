@@ -47,7 +47,8 @@ VALUES ('Checking', 2500.00, '2021-01-15', 'Active', 1, 1),
        ('Checking', 1642.21, '2022-03-11', 'Active', 2, 3),
        ('Savings', 12100.00, '2019-11-21', 'Active', 2, 4),
        ('Checking', 4444.44, '2023-08-14', 'Active', 3, 5),
-       ('Savings', 5600.00, '2024-05-16', 'Active', 3, 1);
+       ('Savings', 5600.00, '2024-05-16', 'Active', 3, 1),
+       ('Savings', 4250.75, '2026-11-15', 'Active', 1, 6);
 
 INSERT INTO TRANSACTION (
     transaction_type,
@@ -63,8 +64,8 @@ VALUES ('Deposit', 1200.00, '2026-02-08', 'ATM deposit', 1),
        ('Deposit', 2754.36, '2026-02-06', 'Direct deposit', 4),
        ('Withdrawal', 327.65, '2026-03-20', 'Online purchase', 5),
        ('Deposit', 750.00, '2026-02-22', 'For Savings', 6),
-       ('Withdrawal', 80.00, '2026-02-14', 'ATM withdrawal', 6),
-       ('Savings', 4250.75, '2026-11-15', 'Active', 1, 6);
+       ('Withdrawal', 80.00, '2026-02-14', 'ATM withdrawal', 6);
+
 
 INSERT INTO LOAN (
     loan_type,
