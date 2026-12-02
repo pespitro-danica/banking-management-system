@@ -132,7 +132,7 @@ if (firstName === '' || lastName === '' || email === '') {
 
 const dateFormat = /^\d{4}-\d{2}-\d{2}$/;
 const phoneFormat = /^\d{3}-\d{3}-\d{4}$/;
-const emailFormat = /^[\s@]+@[^\s@]+\.[^\s@]+$/;
+const emailFormat = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 if (!dateFormat.test(dateOfBirth)) {
   alert('Date of Birth must be in YYYY-MM-DD format.');
@@ -164,12 +164,18 @@ if (!emailFormat.test(email)) {
     console.log(body);
 
     // connect to heroku, remove localhost:port
-    await fetch('/customers', {
+    const response = await fetch('/customers', {
       // const response = await fetch("/todos", {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(body),
     });
+
+    if (!response.ok) {
+      const error = await response.json();
+      alert(error.message);
+      return;
+    }
     selectCustomers();
     document.querySelector('#customer-first-name').value = '';
     document.querySelector('#customer-last-name').value = '';
@@ -327,6 +333,7 @@ const editAccount = (id) => {
   const openDate = account.open_date.split('T')[0];
   document.querySelector('#edit-account-open-date').value = openDate;
 
+  document.querySelector('#edit-account-status').value = account.status;
   document.querySelector('#edit-account-branch-id').value = account.branch_id;
   document.querySelector('#edit-account-customer-name').value = 
     customer.first_name + ' ' + customer.last_name;
@@ -335,7 +342,7 @@ const editAccount = (id) => {
       updateAccount(id);
     });
   // console.log(description);
-  // console.log(id);
+  console.log('Status being sent: ', accountStatus);
 };
 
 // function to update account info
@@ -345,7 +352,7 @@ async function updateAccount(id) {
   // read the todo description from input
   const accountType = document.querySelector('input[name="edit-account-type"]:checked').value;
   const balance = document.querySelector('#edit-account-balance').value;
-  const status = document.querySelector('#edit-account-status').value;
+  const accountStatus = document.querySelector('#edit-account-status').value;
   const branchId = document.querySelector('#edit-account-branch-id').value;
 
   // use try... catch... to catch error
@@ -355,14 +362,13 @@ async function updateAccount(id) {
       account_type: accountType,
       balance: balance,
       status: status,
-      branchId: branchId,
-      customer_id: customerId
+      branch_id: branchId,
     };
 
     console.log(body);
 
     // connect to heroku, remove localhost:port
-    await fetch(`/customers/${id}`, {
+    await fetch(`/accounts/${id}`, {
       // const response = await fetch("/todos", {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
@@ -431,12 +437,18 @@ async function insertAccount() {
     console.log(body);
 
     // connect to heroku, remove localhost:port
-    await fetch('/accounts', {
+    const response = await fetch('/accounts', {
       // const response = await fetch("/todos", {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(body),
     });
+
+    if (!response.ok) {
+      const error = await response.json();
+      alert(error.message);
+      return;
+    }
     selectAccounts();
     document.querySelector('input[name="account-type"]:checked').checked = false;
     document.querySelector('#account-balance').value = '';

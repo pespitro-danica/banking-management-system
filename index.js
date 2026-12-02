@@ -56,6 +56,35 @@ app.post('/customers', async (req, res) => {
       email,
       address
      } = req.body;
+
+// new customer input validations
+if (!firstName || !lastName || !email) {
+  return res.status(400).json({
+    message: 'First name, last name, and email are required.'
+  });
+}
+
+const dateFormat = /^\d{4}-\d{2}-\d{2}$/;
+const phoneFormat = /^\d{3}-\d{3}-\d{4}$/;
+const emailFormat = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+if (date_of_birth && !dateFormat.test(date_of_birth)) {
+  return res.status(400).json({
+    message: 'Date of Birth must be in YYYY-MM-DD format.'
+  });
+}
+
+if (phone_number && !phoneFormat.test(phone_number)) {
+  return res.status(400).json({
+    message: 'Phone Number muct be in XXX-XXX-XXXX format.'
+  });
+}
+
+if (!emailFormat.test(email)) {
+  return res.status(400).json({
+    message: 'Please neter a valid email address.'
+  });
+}
     const newCustomer = await dao.run(
       `INSERT INTO CUSTOMER (first_name, last_name, date_of_birth, phone_number, email, address)
       VALUES (?, ?, ?, ?, ?, ?)`,
@@ -74,6 +103,15 @@ app.post('/customers', async (req, res) => {
     res.json(newCustomer);
   } catch (err) {
     console.log(err.message);
+
+    if (err.code === 'ER_DUP_ENTRY') {
+      return res.status(400).json({
+        message: 'The email you input is already in use.'
+      });
+    }
+    res.status(500).json({
+      message: 'Unable to add customer.'
+    });
   }
 });
 
@@ -160,6 +198,38 @@ app.post('/accounts', async (req, res) => {
       branch_id,
       customer_id
      } = req.body;
+
+  // new account input validation
+  if (!account_type || !balance || !open_date || !branch_id || !customer_id) {
+    return res.status(400).json({
+      messgage: 'Please complete all required fields.'
+    });
+  }
+
+  if (account_type !== 'Checking' && account_type !== 'Savings') {
+    return res.status(400).json({
+      messgage: 'Account Type must be Checkcing or Savings.'
+    });
+  }
+
+  if (!isNaN(balance || Number(balance))) {
+    return res.status(400).json({
+      messgage: 'Please enter a valid balance.'
+    });
+  }
+
+  const dateFormat = /^\d{4}-\d{2}-\d{2}$/;
+
+  if (!dateFormat.test(open_date)) {
+    return res.status(400).json({
+      messgage: 'Open Date must be in YYYY-MM-DD format.'
+    });
+  }
+
+  if (customerId === '') {
+    alert('Please select a customer.');
+    return;
+  }
     const newAccount = await dao.run(
       `INSERT INTO ACCOUNT (account_type, balance, open_date, status, branch_id, customer_id)
       VALUES (?, ?, ?, ?, ?, ?)`,
@@ -178,6 +248,9 @@ app.post('/accounts', async (req, res) => {
     res.json(newAccount);
   } catch (err) {
     console.log(err.message);
+    res.status(500).json({
+      message: 'Unable to add account.'
+    });
   }
 });
 
@@ -191,7 +264,6 @@ app.put('/accounts/:id', async (req, res) => {
       open_date,
       status,
       branch_id,
-      customer_id,
      } = req.body;
 
     const updateAccount = await dao.run(
@@ -199,15 +271,13 @@ app.put('/accounts/:id', async (req, res) => {
         account_type = ?,
         balance = ?,
         status = ?,
-        branch_id = ?,
-        customer_id = ?,
+        branch_id = ?
       WHERE account_id = ?`,
     [
       account_type,
       balance,
       status,
       branch_id,
-      customer_id,
       id
     ]
     );
