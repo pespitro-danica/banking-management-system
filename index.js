@@ -369,7 +369,39 @@ app.get('/branch-employees', async (req, res) => {
   }
 });
 
+// get all loands with ustomer, employee, and branch names
+app.get('/loans', async (req, res) => {
+  try {
+    const loans = await dao.run(
+      `SELECT LOAN.loan_id,
+              LOAN.loan_type,
+              LOAN.loan_amount,
+              LOAN.interest_rate,
+              LOAN.start_date,
+              LOAN.status,
+              CUSTOMER.first_name AS customer_first_name,
+              CUSTOMER.last_name AS customer_last_name,
+              EMPLOYEE.first_name AS employee_first_name,
+              EMPLOYEE.last_name AS employee_last_name,
+              BRANCH.branch_name
+      FROM LOAN
+      JOIN CUSTOMER
+      ON LOAN.customer_id = CUSTOMER.customer_id
+      JOIN EMPLOYEE
+      ON LOAN.employee_id = EMPLOYEE.employee_id
+      JOIN BRANCH
+      ON LOAN.branch_id = BRANCH.branch_id
+      ORDER BY LOAN.loan_id`
+    );
+
+    res.json(loans);
+  } catch (err) {
+    console.log(err.message);
+  }
+});
+
 const dao = new AppDAO();
 app.listen(3000, () => {
   console.log('server has started on port 3000');
 });
+

@@ -56,6 +56,7 @@ selectCustomers();
 selectAccounts();
 loadBranches();
 loadCustomers();
+selectLoans();
 selectBranchEmployees();
 console.log('started');
 
@@ -569,6 +570,48 @@ async function selectCustomerAccounts() {
         <td>${account.account_id}</td>
         <td>${account.account_type}</td>
         <td>${account.balance}</td>
+      </tr>
+    `;
+  });
+
+  table.innerHTML = tableHTML;
+  } catch (err) {
+    console.log(err.message);
+  }
+}
+
+// function to select all loans
+async function selectLoans() {
+  // use try... catch... to catch error
+  try {
+    console.log('try to select loans');
+    const response = await fetch('/loans', {
+      // const response = await fetch("/todos", {
+      method: 'GET',
+      headers: { 'Content-Type': 'application/json' },
+    });
+    // connect to heroku, remove localhost:port
+    // const response = await fetch("/todos")
+    const loans = await response.json();
+
+    const table = document.querySelector("#loan-table");
+
+
+  let tableHTML = '';
+
+  loans.map((loan) => {
+    const startDate = new Date(loan.start_date).toLocaleDateString();
+    tableHTML += `
+      <tr>
+        <td>${loan.loan_id}</td>
+        <td>${loan.customer_first_name} ${loan.customer_last_name}</td>
+        <td>${loan.loan_type}</td>
+        <td>${loan.loan_amount}</td>
+        <td>${loan.interest_rate}</td>
+        <td>${startDate}</td>
+        <td>${loan.status}</td>
+        <td>${loan.employee_first_name} ${loan.employee_last_name}</td>
+        <td>${loan.branch_name}</td>
       </tr>
     `;
   });
