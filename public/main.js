@@ -361,7 +361,7 @@ async function updateAccount(id) {
     const body = { 
       account_type: accountType,
       balance: balance,
-      status: status,
+      status: accountStatus,
       branch_id: branchId,
     };
 
