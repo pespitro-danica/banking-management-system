@@ -64,57 +64,100 @@
         Account Summary Report
       </button>
     </div>
-    <!-- Customer section -->
-     <div class="container mt-4">
-      <h4>Customers</h4>
 
-      <!-- Customer table -->
-       <table class="table mt-4 text-center" id="customer-list">
-        <thead>
-          <tr>
-            <th>Customer ID</th>
-            <th>First Name</th>
-            <th>Last Name</th>
-            <th>Date of Birth</th>
-            <th>Phone Number</th>
-            <th>Email</th>
-            <th>Address</th>
-            <th>Edit</th>
-          </tr>
-        </thead>
+    <!-- Customer and Account Tabs-->
+      <!-- Customer section -->
+      <div class="container mt-4">
+        <ul class="nav nav-tabs" id="banking-tabs" role="tablist">
+          <li class="nav-item">
+            <a
+              class="nav-link active"
+              id="customer-tab"
+              data-toggle="tab"
+              href="#customers-section"
+              role="tab"
+            >
+              Customers
+            </a>
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              id="accounts-tab"
+              data-toggle="tab"
+              href="#accounts-section"
+              role="tab"
+            >
+              Accounts
+            </a>
+          </li>
+        </ul>
 
-        <!-- Customer rows wil be added by main.js -->
-         <tbody id="customer-table"></tbody>
-       </table>
+        <!-- Tab content -->
+        <div class="tab-content">
 
-     </div>
-     <!-- End of Customer section-->
+          <!-- Customer tab -->
+          <div class="tab-pane fade show active" id="customers-section" role="tabpanel">
+            <div class="card mt-3">
+              <div class="card-body">
+                  <h4 class="card-title">Customers</h4>
+                  <div class="table-responsive">
+                    <!-- Customer table -->
+                    <table class="table table-hover mt-3 text-center" id="customer-list">
+                      <thead class="thead-light">
+                        <tr>
+                          <th>Customer ID</th>
+                          <th>First Name</th>
+                          <th>Last Name</th>
+                          <th>Date of Birth</th>
+                          <th>Phone Number</th>
+                          <th>Email</th>
+                          <th>Address</th>
+                          <th>Edit</th>
+                      </tr>
+                    </thead>
 
-     <!-- Account section -->
-     <div class="container mt-4">
-      <h4>Accounts</h4>
+                    <!-- Customer rows wil be added by main.js -->
+                    <tbody id="customer-table"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- End of Customer section-->
 
-      <!-- Account table -->
-       <table class="table mt-4 text-center" id="account-list">
-        <thead>
-          <tr>
-            <th>Account ID</th>
-            <th>Account Type</th>
-            <th>Balance</th>
-            <th>Open Date</th>
-            <th>Status</th>
-            <th>Branch ID</th>
-            <th>Customer ID</th>
-            <th>Edit</th>
-          </tr>
-        </thead>
+          <!-- Account tab -->
+          <div class="tab-pane fade" id="accounts-section" role="tabpanel">
+            <div class="card mt-3">
+              <div class="card-body">
+                <h4 class="card-title">Accounts</h4>
+                <div class="table-responsive">
+                  <!-- Account table -->
+                  <table class="table table-hover mt-3 text-center" id="account-list">
+                    <thead class="thead-light">
+                      <tr>
+                        <th>Account ID</th>
+                        <th>Account Type</th>
+                        <th>Balance</th>
+                        <th>Open Date</th>
+                        <th>Status</th>
+                        <th>Branch ID</th>
+                        <th>Customer ID</th>
+                        <th>Edit</th>
+                      </tr>
+                    </thead>
 
-        <!-- Customer rows wil be added by main.js -->
-         <tbody id="account-table"></tbody>
-       </table>
-
-     </div>
-     <!-- End of Customer section-->
+                    <!-- Customer rows wil be added by main.js -->
+                    <tbody id="account-table"></tbody>
+                  </table>
+                </div>
+              </div>
+              <!-- End of Account section -->
+            </div>
+          </div>
+        </div>
+      </div>
+    <!-- End of Customer and Account Tabs-->
 
     <!-- the popup modal, used for add a new customer -->
     <div
@@ -430,7 +473,7 @@
                 value="Savings"
                 class="ml-3"
               />
-              <label for="edit-savings">Saving</label>
+              <label for="edit-savings">Savings</label>
             </div>
              
             <input
