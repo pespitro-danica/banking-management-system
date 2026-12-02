@@ -26,6 +26,42 @@ app.get('/customers', async (req, res) => {
   }
 });
 
+// get all accounts
+app.get('/accounts', async (req, res) => {
+  try {
+    //console.log('try to fetch');
+    const accounts = await dao.run('SELECT * FROM ACCOUNT');
+    //console.log('get all todos ', allTodos);
+    res.json(accounts);
+  } catch (err) {
+    console.log(err.message);
+  }
+});
+
+// get all branches
+app.get('/branches', async (req, res) => {
+  try {
+    //console.log('try to fetch');
+    const branches = await dao.run('SELECT * FROM BRANCH');
+    //console.log('get all todos ', allTodos);
+    res.json(branches);
+  } catch (err) {
+    console.log(err.message);
+  }
+});
+
+// get all employees
+app.get('/employees', async (req, res) => {
+  try {
+    //console.log('try to fetch');
+    const employees = await dao.run('SELECT * FROM EMPLOYEE');
+    //console.log('get all todos ', allTodos);
+    res.json(employees);
+  } catch (err) {
+    console.log(err.message);
+  }
+});
+
 // search customer by first_name or last_name
 app.get('/customers/search/:name', async (req, res) => {
   try {
@@ -168,39 +204,6 @@ app.put('/customers/:id', async (req, res) => {
   }
 });
 
-
-//delete a todo by id
-// app.delete('/todos/:id', async (req, res) => {
-//   try {
-//     const { id } = req.params;
-//     const deleteTodo = await todoRepository.deleteTodo(id);
-//     // console.log("delete todo", deleteTodo);
-//     res.json(deleteTodo);
-//   } catch (err) {
-//     console.log(err.message);
-//   }
-// });
-
-// app.get('*', function (req, res) {
-//   path = __dirname + '/public/index.html';
-//   res.sendFile(path);
-// });
-
-// // const todoRepository = new Repository(dao);
-// // todoRepository.createTable();
-
-// get all accounts
-app.get('/accounts', async (req, res) => {
-  try {
-    //console.log('try to fetch');
-    const accounts = await dao.run('SELECT * FROM ACCOUNT');
-    //console.log('get all todos ', allTodos);
-    res.json(accounts);
-  } catch (err) {
-    console.log(err.message);
-  }
-});
-
 // add a new account
 app.post('/accounts', async (req, res) => {
   try {
@@ -298,17 +301,82 @@ app.put('/accounts/:id', async (req, res) => {
   }
 });
 
-// get all branches
-app.get('/branches', async (req, res) => {
+
+// add a new loan
+app.post('/loans', async (req, res) => {
   try {
-    //console.log('try to fetch');
-    const branches = await dao.run('SELECT * FROM BRANCH');
-    //console.log('get all todos ', allTodos);
-    res.json(branches);
+    const { 
+      loan_type,
+      loan_amount,
+      interest_rate,
+      start_date,
+      status,
+      customer_id,
+      employee_id,
+      branch_id
+     } = req.body;
+
+    // new loan input validation
+    if (!loan_type || 
+        !loan_amount === '' ||
+        !interest_rate === '' || 
+        !start_date || 
+        !status || 
+        !customer_id ||
+        !employee_id ||
+        !branch_id
+      ) {
+        return res.status(400).json({
+          message: 'Please complete all required fields.'
+      });
+    }
+
+    if (isNaN(loan_amount) || Number(loan_amount) <= 0) {
+      return res.status(400).json({
+        message: 'Please enter a valid loan amount.'
+      });
+    }
+
+    if (isNaN(interest_rate) || Number(interest_rate) < 0) {
+      return res.status(400).json({
+        message: 'Please enter a valid interest rate.'
+      });
+    }
+
+    const dateFormat = /^\d{4}-\d{2}-\d{2}$/;
+
+    if (!dateFormat.test(start_date)) {
+      return res.status(400).json({
+        message: 'Start Date must be in YYYY-MM-DD format.'
+      });
+    }
+
+    const newLoan = await dao.run(
+      `INSERT INTO LOAN (loan_type, loan_amount, interest_rate, start_date, status, customer_id, employee_id, branch_id)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+      [
+        loan_type,
+        loan_amount,
+        interest_rate,
+        start_date,
+        status,
+        customer_id,
+        employee_id,
+        branch_id
+      ]
+    );
+
+    console.log('Received loan: ', req.body);
+
+    res.json(newLoan);
   } catch (err) {
     console.log(err.message);
+    res.status(500).json({
+      message: 'Unable to add loan.'
+    });
   }
 });
+
 
 // JOIN view -> customer accounts summary
 app.get('/customer-accounts', async (req, res) => {
@@ -369,7 +437,7 @@ app.get('/branch-employees', async (req, res) => {
   }
 });
 
-// get all loands with ustomer, employee, and branch names
+// get all loads with customer, employee, and branch names
 app.get('/loans', async (req, res) => {
   try {
     const loans = await dao.run(
