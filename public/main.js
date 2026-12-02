@@ -56,6 +56,7 @@ selectCustomers();
 selectAccounts();
 loadBranches();
 loadCustomers();
+loadLoanDropdowns();
 selectLoans();
 selectBranchEmployees();
 console.log('started');
@@ -192,7 +193,6 @@ if (!emailFormat.test(email)) {
     console.log(err.message);
   }
 }
-
 
 // update customer info
 const editCustomer = (id) => {
@@ -481,9 +481,11 @@ async function loadBranches() {
     const branches = await response.json();
     const branchDropdown = document.querySelector("#account-branch-id");
     const editBranchDropdown = document.querySelector("#edit-account-branch-id");
+    const loanBranchDropdown = document.querySelector("#loan-branch-id");
 
     branchDropdown.innerHTML = '<option value="">Select Branch</option>';
     editBranchDropdown.innerHTML = '<option value="">Select Branch</option>';
+    loanBranchDropdown.innerHTML = '<option value="">Select Branch</option>';
 
     branches.map((branch) => {
       const option = `
@@ -494,6 +496,7 @@ async function loadBranches() {
 
         branchDropdown.innerHTML += option;
         editBranchDropdown.innerHTML += option;
+        loanBranchDropdown.innerHTML += option;
     });
 
     // setAccounts(jsonData);
@@ -617,6 +620,163 @@ async function selectLoans() {
   });
 
   table.innerHTML = tableHTML;
+  } catch (err) {
+    console.log(err.message);
+  }
+}
+
+// function to load all loan dropdowns
+async function loadLoanDropdowns() {
+  // use try... catch... to catch error
+  try {
+    //customers
+    console.log('try to load customers');
+    const customerResponse = await fetch('/customers');
+    const customers = await customerResponse.json();
+    const customerDropdown = document.querySelector("#loan-customer-id");
+    customerDropdown.innerHTML = '<option value="">Select Customer</option>';
+  
+    customers.map((customer) => {
+      customerDropdown.innerHTML += `
+        <option value="${customer.customer_id}">
+         ${customer.first_name} ${customer.last_name}
+        </option>`;
+    });
+
+    //employees
+    console.log('try to load employees');
+    const employeeResponse = await fetch('/employees');
+    const employees = await employeeResponse.json();
+    const employeeDropdown = document.querySelector("#loan-employee-id");
+    employeeDropdown.innerHTML = '<option value="">Select Employee</option>';
+  
+    employees.map((employee) => {
+      employeeDropdown.innerHTML += `
+        <option value="${employee.employee_id}">
+          ${employee.first_name} ${employee.last_name}
+        </option>`;
+    });
+
+    //branches
+    console.log('try to load branches');
+    const branchResponse = await fetch('/branches');
+    const branches = await branchResponse.json();
+    const branchDropdown = document.querySelector("#loan-branch-id");
+    branchDropdown.innerHTML = '<option value="">Select Branch</option>';
+  
+    branches.map((branch) => {
+      branchDropdown.innerHTML += `
+        <option value="${branch.branch_id}">
+          ${branch.branch_name}
+        </option>`;
+    });
+
+
+    // setAccounts(jsonData);
+    // displayAccounts();
+  } catch (err) {
+    console.log(err.message);
+  }
+}
+
+// insert a new loan
+async function insertLoan() {
+  const loanTypeInput = document.querySelector('input[name="loan-type"]:checked');
+  const loanAmount = document.querySelector('#loan-amount').value;
+  const interestRate = document.querySelector('#loan-interest-rate').value;
+  const startDate = document.querySelector('#loan-start-date').value;
+  const status = document.querySelector('#loan-status').value;
+  const customerId = document.querySelector('#loan-customer-id').value;
+  const employeeId = document.querySelector('#loan-employee-id').value;
+  const branchId = document.querySelector('#loan-branch-id').value;
+  
+  console.log('insertLoan called');
+  console.log('loan amount:', loanAmount);
+  console.log('interest rate:', interestRate);
+  console.log('start date:', startDate);
+  console.log('status:', status);
+  console.log('customer id:', customerId);
+  console.log('employee id:', employeeId);
+  console.log('branch id:', branchId);
+
+// new loan input validations
+if (loanTypeInput === null) {
+  alert('Please select a loan type.');
+  return;
+}
+
+if (loanAmount === '' || 
+  interestRate === '' || 
+  startDate === '' || 
+  status === '' || 
+  customerId === '' || 
+  employeeId === '' || 
+  branchId === ''
+) {
+  alert('Please complete all required fields.');
+  return;
+}
+
+const dateFormat = /^\d{4}-\d{2}-\d{2}$/;
+
+if (!dateFormat.test(startDate)) {
+  alert('Start Date must be in YYYY-MM-DD format.');
+  return;
+}
+
+if (isNaN(loanAmount) || Number(loanAmount) <= 0) {
+  alert('Please enter a valid loan amount.');
+  return;
+}
+
+if (isNaN(interestRate) || Number(interestRate) < 0) {
+  alert('Please enter a valid interest rate.');
+  return;
+}
+
+const loanType = loanTypeInput.value;
+
+  // use try... catch... to catch error
+  try {
+    // insert new todo to "http://localhost:3000/todos", with "POST" method
+    const body = { 
+      loan_type: loanType,
+      loan_amount: loanAmount,
+      interest_rate: interestRate,
+      start_date: startDate,
+      status: status,
+      customer_id: customerId,
+      employee_id: employeeId,
+      branch_id: branchId
+    };
+
+    console.log(body);
+
+    // connect to heroku, remove localhost:port
+    const response = await fetch('/loans', {
+      // const response = await fetch("/todos", {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    });
+
+    if (!response.ok) {
+      const error = await response.json();
+      alert(error.message);
+      return;
+    }
+
+    selectLoans();
+    document.querySelector('input[name="loan-type"]:checked').checked = false;
+    document.querySelector('#loan-amount').value = '';
+    document.querySelector('#loan-interest-rate').value = '';
+    document.querySelector('#loan-start-date').value = '';
+    document.querySelector('#loan-status').value = '';
+    document.querySelector('#loan-customer-id').value = '';
+    document.querySelector('#loan-employee-id').value = '';
+    document.querySelector('#loan-branch-id').value = '';
+
+    document.querySelector('#close-add-loan').click();
   } catch (err) {
     console.log(err.message);
   }

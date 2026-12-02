@@ -639,13 +639,43 @@
           </div>
           
           <div class="modal-body">
-            
-            <input
-              type="text"
-              class="form-control mb-2"
-              placeholder="Account Type"
-              id="account-type"
-            />
+            <div class="mb-3">
+              <label>Loan Type</label>
+              <input
+                type="radio"
+                id="loan-auto"
+                name="loan-type"
+                value="Auto"
+              />
+              <label for="loan-auto">Auto</label>
+
+              <input
+                type="radio"
+                id="loan-personal"
+                name="loan-type"
+                value="Personal"
+                class="ml-3"
+              />
+              <label for="loan-personal">Personal</label>
+
+              <input
+                type="radio"
+                id="loan-mortgage"
+                name="loan-type"
+                value="Mortgage"
+                class="ml-3"
+              />
+              <label for="loan-mortgage">Mortgage</label>
+
+              <input
+                type="radio"
+                id="loan-business"
+                name="loan-type"
+                value="Business"
+                class="ml-3"
+              />
+              <label for="loan-business">Business</label>
+            </div>
 
             <input
               type="text"
@@ -682,6 +712,13 @@
               id="loan-customer-id"
             >
               <option value="">Select Customer</option>
+            </select>
+
+            <select
+              class="form-control mb-2"
+              id="loan-employee-id"
+            >
+              <option value="">Select Employee</option>
             </select>
 
             <select
