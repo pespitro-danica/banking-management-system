@@ -65,7 +65,7 @@
       </button>
     </div>
 
-    <!-- Customer and Account Tabs-->
+    <!-- Tabs-->
       <!-- Customer section -->
       <div class="container mt-4">
         <ul class="nav nav-tabs" id="banking-tabs" role="tablist">
@@ -89,6 +89,17 @@
               role="tab"
             >
               Accounts
+            </a>
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              id="branches-tab"
+              data-toggle="tab"
+              href="#branches-section"
+              role="tab"
+            >
+              Bank Branches & Employees
             </a>
           </li>
         </ul>
@@ -152,7 +163,33 @@
                   </table>
                 </div>
               </div>
-              <!-- End of Account section -->
+            </div>
+          </div>
+          <!-- End of Account section -->
+
+          <!-- Branch tab -->
+          <div class="tab-pane fade" id="branches-section" role="tabpanel">
+            <div class="card mt-3">
+              <div class="card-body">
+                <h4 class="card-title">Bank Branches & Employees</h4>
+                <div class="table-responsive">
+                  <!-- Branch table -->
+                  <table class="table table-hover mt-4 text-center">
+                    <thead class="thead-light">
+                      <tr>
+                        <th>Branch ID</th>
+                        <th>Branch Name</th>
+                        <th>Employee ID</th>
+                        <th>Employee Name</th>
+                        <th>Job Title</th>
+                      </tr>
+                    </thead>
+
+                    <!-- Branch rows wil be added by main.js -->
+                    <tbody id="branch-employee-table"></tbody>
+                  </table>
+                </div>
+              </div>
             </div>
           </div>
         </div>

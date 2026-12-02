@@ -347,6 +347,28 @@ app.get('/account-summary', async (req, res) => {
   }
 });
 
+// JOIN view -> branches and employees
+app.get('/branch-employees', async (req, res) => {
+  try {
+    const branchEmployees = await dao.run(
+      `SELECT BRANCH.branch_id,
+              BRANCH.branch_name,
+              EMPLOYEE.employee_id,
+              EMPLOYEE.first_name,
+              EMPLOYEE.last_name,
+              EMPLOYEE.job_title
+      FROM BRANCH
+      JOIN EMPLOYEE
+      ON BRANCH.branch_id = EMPLOYEE.branch_id
+      ORDER BY BRANCH.branch_name, EMPLOYEE.last_name`
+    );
+
+    res.json(branchEmployees);
+  } catch (err) {
+    console.log(err.message);
+  }
+});
+
 const dao = new AppDAO();
 app.listen(3000, () => {
   console.log('server has started on port 3000');

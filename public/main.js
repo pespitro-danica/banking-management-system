@@ -56,6 +56,7 @@ selectCustomers();
 selectAccounts();
 loadBranches();
 loadCustomers();
+selectBranchEmployees();
 console.log('started');
 
 // The following are async function to select, insert, update and delete todos
@@ -604,6 +605,44 @@ async function selectAccountSummary() {
         <td>${summary.account_type}</td>
         <td>${summary.number_of_accounts}</td>
         <td>${summary.total_balance}</td>
+      </tr>
+    `;
+  });
+
+  table.innerHTML = tableHTML;
+  } catch (err) {
+    console.log(err.message);
+  }
+}
+
+// function to select account summary report
+async function selectBranchEmployees() {
+  // use try... catch... to catch error
+  try {
+    console.log('try to select branch employees');
+    // GET all todos from "http://localhost:3000/customers"
+    const response = await fetch('/branch-employees', {
+      // const response = await fetch("/todos", {
+      method: 'GET',
+      headers: { 'Content-Type': 'application/json' },
+    });
+    // connect to heroku, remove localhost:port
+    // const response = await fetch("/todos")
+    const branchEmployees = await response.json();
+
+    const table = document.querySelector("#branch-employee-table");
+
+
+  let tableHTML = '';
+
+  branchEmployees.map((employee) => {
+    tableHTML += `
+      <tr>
+        <td>${employee.branch_id}</td>
+        <td>${employee.branch_name}</td>
+        <td>${employee.employee_id}</td>
+        <td>${employee.first_name} ${employee.last_name}</td>
+        <td>${employee.job_title}</td>
       </tr>
     `;
   });
