@@ -32,12 +32,26 @@ app.get('/customers/search/:name', async (req, res) => {
     const { name } = req.params;
 
     console.log('Searching for name:', name);
-
-    const customers = await dao.run(
+    const nameParts = name.trim().split(' ');  
+    let customers;
+    
+    if (nameParts.length >= 2) {
+      const firstName = nameParts[0];
+      const lastName = nameParts.slice(1).join(' '); // Join the remaining parts as last name
+    
+      customers = await dao.run(
+      `SELECT * FROM CUSTOMER 
+       WHERE first_name = ? OR last_name = ?`, 
+       [firstName, lastName]
+    );
+    } else {
+      customers = await dao.run(
       `SELECT * FROM CUSTOMER 
        WHERE first_name = ? OR last_name = ?`, 
        [name, name]
     );
+    }
+
     
     res.json(customers);
   } catch (err) {
@@ -200,7 +214,7 @@ app.post('/accounts', async (req, res) => {
      } = req.body;
 
   // new account input validation
-  if (!account_type || !balance || !open_date || !branch_id || !customer_id) {
+  if (!account_type || balance === '' || !open_date || !branch_id || !customer_id) {
     return res.status(400).json({
       message: 'Please complete all required fields.'
     });
@@ -212,7 +226,7 @@ app.post('/accounts', async (req, res) => {
     });
   }
 
-  if (!isNaN(balance) || Number(balance) < 0) {
+  if (isNaN(balance) || Number(balance) < 0) {
     return res.status(400).json({
       message: 'Please enter a valid balance.'
     });

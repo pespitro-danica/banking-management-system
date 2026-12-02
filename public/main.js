@@ -177,6 +177,7 @@ if (!emailFormat.test(email)) {
       return;
     }
     selectCustomers();
+    loadCustomers();
     document.querySelector('#customer-first-name').value = '';
     document.querySelector('#customer-last-name').value = '';
     document.querySelector('#customer-date-of-birth').value = '';
@@ -342,7 +343,6 @@ const editAccount = (id) => {
       updateAccount(id);
     });
   // console.log(description);
-  console.log('Status being sent: ', accountStatus);
 };
 
 // function to update account info
@@ -508,28 +508,30 @@ async function loadCustomers() {
     console.log('try to load customers');
     // GET all todos from "http://localhost:3000/customers"
     const response = await fetch('/customers', {
-      // const response = await fetch("/todos", {
       method: 'GET',
       headers: { 'Content-Type': 'application/json' },
     });
-    // connect to heroku, remove localhost:port
-    // const response = await fetch("/todos")
-    const customers = await response.json();
+
+    const allCustomers = await response.json();
     const customerDropdown = document.querySelector("#account-customer-id");
-    const editCustomerDropdown = document.querySelector("#edit-account-customer-id");
+    //const editCustomerDropdown = document.querySelector("#edit-account-customer-id");
 
     customerDropdown.innerHTML = '<option value="">Select Customer</option>';
-    editCustomerDropdown.innerHTML = '<option value="">Select Customer</option>';
+    //editCustomerDropdown.innerHTML = '<option value="">Select Customer</option>';
 
-    customers.map((customer) => {
-      const option = `
+    allCustomers.map((customer) => {
+      customerDropdown.innerHTML += `
         <option value="${customer.customer_id}">
-          ${customer.first_name} ${customer.last_name}
-        </option>
-        `;
+        ${customer.first_name} ${customer.last_name}
+        </option>`;
+      // const option = `
+      //   <option value="${customer.customer_id}">
+      //     ${customer.first_name} ${customer.last_name}
+      //   </option>
+      //   `;
 
-        customerDropdown.innerHTML += option;
-        editCustomerDropdown.innerHTML += option;
+      //   customerDropdown.innerHTML += option;
+      //   editCustomerDropdown.innerHTML += option;
     });
 
     // setAccounts(jsonData);
