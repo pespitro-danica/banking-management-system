@@ -43,28 +43,18 @@
       </div>
      </div>
     <!-- end of insert form -->
-
-    <!-- Button to add a customer -->
-    <div class="text-center mb-3">
-      <button class="btn btn-primary mr-2" type="button" data-toggle="modal" data-target="#add-customer-modal">
-        Add Customer
-      </button>
     
-    <!-- Button to add a customer -->
-      <button class="btn btn-primary" type="button" data-toggle="modal" data-target="#add-account-modal">
-        Add Account
-      </button>
-
-    <!-- Button to view customer accounts summary -->
-      <button class="btn btn-primary" type="button" data-toggle="modal" data-target="#customer-account-summary-modal" onclick="selectCustomerAccounts()">
-        Customer Accounts Summary
-      </button>
-    <!-- Button to view account summary -->
-      <button class="btn btn-primary" type="button" data-toggle="modal" data-target="#account-summary-modal" onclick="selectAccountSummary()">
-        Account Summary Report
-      </button>
+    <div class="text-center mb-3">
+      <!-- Button to view customer accounts summary -->
+        <button class="btn btn-primary mr-2" type="button" data-toggle="modal" data-target="#customer-account-summary-modal" onclick="selectCustomerAccounts()">
+          Customer Accounts Summary
+        </button>
+      <!-- Button to view account summary -->
+        <button class="btn btn-primary" type="button" data-toggle="modal" data-target="#account-summary-modal" onclick="selectAccountSummary()">
+          Account Summary Report
+        </button>
+      </div>
     </div>
-
     <!-- Tabs-->
       <!-- Customer section -->
       <div class="container mt-4">
@@ -122,7 +112,12 @@
           <div class="tab-pane fade show active" id="customers-section" role="tabpanel">
             <div class="card mt-3">
               <div class="card-body">
-                  <h4 class="card-title">Customers</h4>
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <h4>Customers</h4>
+                  <button class="btn btn-primary mb-3" type="button" data-toggle="modal" data-target="#add-customer-modal">
+                    Add Customer
+                  </button>
+                </div>
                   <div class="table-responsive">
                     <!-- Customer table -->
                     <table class="table table-hover mt-3 text-center" id="customer-list">
@@ -152,27 +147,32 @@
           <div class="tab-pane fade" id="accounts-section" role="tabpanel">
             <div class="card mt-3">
               <div class="card-body">
-                <h4 class="card-title">Accounts</h4>
-                <div class="table-responsive">
-                  <!-- Account table -->
-                  <table class="table table-hover mt-3 text-center" id="account-list">
-                    <thead class="thead-light">
-                      <tr>
-                        <th>Account ID</th>
-                        <th>Account Type</th>
-                        <th>Balance</th>
-                        <th>Open Date</th>
-                        <th>Status</th>
-                        <th>Branch ID</th>
-                        <th>Customer ID</th>
-                        <th>Edit</th>
-                      </tr>
-                    </thead>
-
-                    <!-- Customer rows wil be added by main.js -->
-                    <tbody id="account-table"></tbody>
-                  </table>
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <h4>Accounts</h4>
+                  <button class="btn btn-primary mb-3" type="button" data-toggle="modal" data-target="#add-account-modal">
+                    Add Account 
+                  </button>
                 </div>
+                  <div class="table-responsive">
+                    <!-- Account table -->
+                    <table class="table table-hover mt-3 text-center" id="account-list">
+                      <thead class="thead-light">
+                        <tr>
+                          <th>Account ID</th>
+                          <th>Account Type</th>
+                          <th>Balance</th>
+                          <th>Open Date</th>
+                          <th>Status</th>
+                          <th>Branch ID</th>
+                          <th>Customer ID</th>
+                          <th>Edit</th>
+                        </tr>
+                      </thead>
+
+                      <!-- Customer rows wil be added by main.js -->
+                      <tbody id="account-table"></tbody>
+                    </table>
+                  </div>
               </div>
             </div>
           </div>
@@ -182,32 +182,38 @@
           <div class="tab-pane fade" id="loans-section" role="tabpanel">
             <div class="card mt-3">
               <div class="card-body">
-                <h4>Loans</h4>
-                <div class="table-responsive">
-                  <!-- Loans table -->
-                  <table class="table table-hover mt-4 text-center" id="account-list">
-                    <thead class="thead-light">
-                      <tr>
-                        <th>Loan ID</th>
-                        <th>Customer</th>
-                        <th>Loan Type</th>
-                        <th>Loan Amount</th>
-                        <th>Interest Rate</th>
-                        <th>Start Date</th>
-                        <th>Status</th>
-                        <th>Employee</th>
-                        <th>Branch</th>
-                      </tr>
-                    </thead>
-
-                    <!-- Customer rows wil be added by main.js -->
-                    <tbody id="loan-table"></tbody>
-                  </table>
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <h4>Loans</h4>
+                  <!-- Add Loan button -->
+                  <button class="btn btn-primary mb-3" type="button" data-toggle="modal" data-target="#add-loan-modal">
+                    Add Loan 
+                  </button>
                 </div>
+                  <div class="table-responsive">
+                    <!-- Loans table -->
+                    <table class="table table-hover mt-4 text-center" id="loan-list">
+                      <thead class="thead-light">
+                        <tr>
+                          <th>Loan ID</th>
+                          <th>Customer</th>
+                          <th>Loan Type</th>
+                          <th>Loan Amount</th>
+                          <th>Interest Rate</th>
+                          <th>Start Date</th>
+                          <th>Status</th>
+                          <th>Employee</th>
+                          <th>Branch</th>
+                        </tr>
+                      </thead>
+
+                      <!-- Customer rows wil be added by main.js -->
+                      <tbody id="loan-table"></tbody>
+                    </table>
+                  </div>
               </div>
             </div>
           </div>
-          <!-- End of Account section -->
+          <!-- End of Loans section -->
 
           <!-- Branch tab -->
           <div class="tab-pane fade" id="branches-section" role="tabpanel">
@@ -603,6 +609,105 @@
               id="save-account-changes"
             >
               Save Changes
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- end of model -->
+
+    <!-- the popup modal, used to add a new loan -->
+    <div
+      class="modal fade"
+      id="add-loan-modal"
+      tabindex="-1"
+      aria-labelledby="addLoanLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="addLoanLabel">Add Loan</h5>
+            <button
+              type="button"
+              class="close"
+              data-dismiss="modal"
+              aria-label="Close"
+            >
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+          
+          <div class="modal-body">
+            
+            <input
+              type="text"
+              class="form-control mb-2"
+              placeholder="Account Type"
+              id="account-type"
+            />
+
+            <input
+              type="text"
+              class="form-control mb-2"
+              placeholder="Loan Amount"
+              id="loan-amount"
+            />            
+             
+            <input
+              type="text"
+              class="form-control mb-2"
+              placeholder="Interest Rate"
+              id="loan-interest-rate"
+            />
+
+            <input
+              type="text"
+              class="form-control mb-2"
+              placeholder="Start Date"
+              id="loan-start-date"
+            />
+
+            <select
+              class="form-control mb-2"
+              id="loan-status"
+            >
+              <option value="">Select Status</option>
+              <option value="Active">Active</option>
+              <option value="Paid">Paid</option>
+            </select>
+
+            <select
+              class="form-control mb-2"
+              id="loan-customer-id"
+            >
+              <option value="">Select Customer</option>
+            </select>
+
+            <select
+              class="form-control mb-2"
+              id="loan-branch-id"
+            >
+              <option value="">Select Branch</option>
+            </select>
+          </div>
+
+          <div class="modal-footer">
+            <button 
+              type="button"
+              class="btn btn-secondary"
+              id="close-add-loan"
+              data-dismiss="modal"
+            >
+              Cancel
+            </button>
+
+            <button 
+              type="button"
+              class="btn btn-primary"
+              onclick="insertLoan()"
+            >
+              Add Loan
             </button>
           </div>
         </div>
