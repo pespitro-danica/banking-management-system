@@ -657,21 +657,6 @@ async function loadLoanDropdowns() {
         </option>`;
     });
 
-    //branches
-    console.log('try to load branches');
-    const branchResponse = await fetch('/branches');
-    const branches = await branchResponse.json();
-    const branchDropdown = document.querySelector("#loan-branch-id");
-    branchDropdown.innerHTML = '<option value="">Select Branch</option>';
-  
-    branches.map((branch) => {
-      branchDropdown.innerHTML += `
-        <option value="${branch.branch_id}">
-          ${branch.branch_name}
-        </option>`;
-    });
-
-
     // setAccounts(jsonData);
     // displayAccounts();
   } catch (err) {
@@ -688,16 +673,8 @@ async function insertLoan() {
   const status = document.querySelector('#loan-status').value;
   const customerId = document.querySelector('#loan-customer-id').value;
   const employeeId = document.querySelector('#loan-employee-id').value;
-  const branchId = document.querySelector('#loan-branch-id').value;
   
   console.log('insertLoan called');
-  console.log('loan amount:', loanAmount);
-  console.log('interest rate:', interestRate);
-  console.log('start date:', startDate);
-  console.log('status:', status);
-  console.log('customer id:', customerId);
-  console.log('employee id:', employeeId);
-  console.log('branch id:', branchId);
 
 // new loan input validations
 if (loanTypeInput === null) {
@@ -710,8 +687,7 @@ if (loanAmount === '' ||
   startDate === '' || 
   status === '' || 
   customerId === '' || 
-  employeeId === '' || 
-  branchId === ''
+  employeeId === ''
 ) {
   alert('Please complete all required fields.');
   return;
@@ -746,8 +722,7 @@ const loanType = loanTypeInput.value;
       start_date: startDate,
       status: status,
       customer_id: customerId,
-      employee_id: employeeId,
-      branch_id: branchId
+      employee_id: employeeId
     };
 
     console.log(body);
@@ -774,7 +749,6 @@ const loanType = loanTypeInput.value;
     document.querySelector('#loan-status').value = '';
     document.querySelector('#loan-customer-id').value = '';
     document.querySelector('#loan-employee-id').value = '';
-    document.querySelector('#loan-branch-id').value = '';
 
     document.querySelector('#close-add-loan').click();
   } catch (err) {

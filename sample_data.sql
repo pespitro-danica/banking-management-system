@@ -75,15 +75,16 @@ INSERT INTO LOAN (
     status,
     customer_id,
     employee_id,
-    branch_id
 )
-VALUES ('Auto', 24000.00, 4.65, '2024-05-23', 'Active', 1, 1, 1),
-       ('Auto', 18000.00, 4.25, '2025-06-14', 'Active', 4, 4, 2),
-       ('Personal', 5000.00, 7.25, '2026-02-01', 'Paid', 5, 5, 3);
+VALUES ('Auto', 24000.00, 4.65, '2024-05-23', 'Active', 1, 1),
+       ('Auto', 18000.00, 4.25, '2025-06-14', 'Active', 4, 4),
+       ('Personal', 5000.00, 7.25, '2026-02-01', 'Paid', 5, 5);
 
 
 -- Tests --
-SELECT * FROM ACCOUNT;
+
+
+SELECT * FROM CUSTOMER;
 
 SELECT *
 FROM CUSTOMER
@@ -105,3 +106,39 @@ FROM ACCOUNT
 GROUP BY account_type;
 
 
+SELECT *
+FROM CUSTOMER
+WHERE first_name = ? OR last_name = ?;
+
+SELECT *
+FROM CUSTOMER
+WHERE first_name = ? AND last_name = ?;
+
+
+INSERT INTO CUSTOMER (
+    first_name, 
+    last_name, 
+    date_of_birth, 
+    phone_number, 
+    email, 
+    address
+)
+VALUES (
+    'Michael', 
+    'Scott', 
+    '1965-03-15', 
+    '510-523-6535', 
+    'mscott@dundermifflin.com', 
+    '845 Oak St, Alameda, CA'
+);   
+
+
+UPDATE CUSTOMER 
+SET 
+    first_name = ?,
+    last_name = ?,
+    date_of_birth = ?,
+    phone_number = ?,
+    email = ?,
+    address = ?
+WHERE customer_id = ?`,

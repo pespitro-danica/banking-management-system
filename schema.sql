@@ -63,5 +63,4 @@ CREATE TABLE LOAN (
     branch_id INT NOT NULL,
     FOREIGN KEY (customer_id) REFERENCES CUSTOMER(customer_id),
     FOREIGN KEY (employee_id) REFERENCES EMPLOYEE(employee_id),
-    FOREIGN KEY (branch_id) REFERENCES BRANCH(branch_id)
 );

@@ -313,7 +313,6 @@ app.post('/loans', async (req, res) => {
       status,
       customer_id,
       employee_id,
-      branch_id
      } = req.body;
 
     // new loan input validation
@@ -323,8 +322,7 @@ app.post('/loans', async (req, res) => {
         !start_date || 
         !status || 
         !customer_id ||
-        !employee_id ||
-        !branch_id
+        !employee_id
       ) {
         return res.status(400).json({
           message: 'Please complete all required fields.'
@@ -352,8 +350,8 @@ app.post('/loans', async (req, res) => {
     }
 
     const newLoan = await dao.run(
-      `INSERT INTO LOAN (loan_type, loan_amount, interest_rate, start_date, status, customer_id, employee_id, branch_id)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+      `INSERT INTO LOAN (loan_type, loan_amount, interest_rate, start_date, status, customer_id, employee_id)
+      VALUES (?, ?, ?, ?, ?, ?, ?)`,
       [
         loan_type,
         loan_amount,
@@ -361,8 +359,7 @@ app.post('/loans', async (req, res) => {
         start_date,
         status,
         customer_id,
-        employee_id,
-        branch_id
+        employee_id
       ]
     );
 
@@ -377,6 +374,30 @@ app.post('/loans', async (req, res) => {
   }
 });
 
+//update loan status by id
+app.put('/loans/:id', async (req, res) => {
+  try {
+    const { status } = req.params;
+    const { loanId } = req.body;
+
+    if (status !== 'Active' && status !== 'Paid') {
+      return res.status(400).json({
+        message: 'Please select a valid status: Active or Paid.'
+      });
+    }
+
+    const updateLoan = await dao.run(
+      `UPDATE LOAN 
+      SET status = ?
+      WHERE loan_id = ?`,
+    [status, loanId]
+    );
+    // console.log("update todo ", updateTodo);
+    res.json(updateLoan);
+  } catch (err) {
+    console.error(err.message);
+  }
+});
 
 // JOIN view -> customer accounts summary
 app.get('/customer-accounts', async (req, res) => {
@@ -458,7 +479,7 @@ app.get('/loans', async (req, res) => {
       JOIN EMPLOYEE
       ON LOAN.employee_id = EMPLOYEE.employee_id
       JOIN BRANCH
-      ON LOAN.branch_id = BRANCH.branch_id
+      ON EMPLOYEE.branch_id = BRANCH.branch_id
       ORDER BY LOAN.loan_id`
     );
 
