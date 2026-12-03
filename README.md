@@ -2,10 +2,9 @@
 
 ## Project Overview
 
-The Banking Management System is a web application that allows bank employees to view, search, 
-add, and update customer and account information through a browser interface. The application 
-uses a MySQL database and includes features for customer management, account management, customer
-account summaries, and account summary reports.
+The Banking Management System is a web application that uses a MySQL database to store and manage banking 
+information including customers, accounts, transactions, loans, employees, and branches. Users can view banking records through a web interface directly entering SQL commands. The application supports searching, updating, JOIN queries, and
+summary reports.
 
 ## Technologies Used
 
@@ -18,6 +17,8 @@ account summaries, and account summary reports.
 - MySQL Workbench
 - Bootstrap
 
+Visual Studio Code was used to develop and edit the project files, but any text editor may be used.
+
 ## Prerequisites
 
 Before running the application, make sure the following are installed:
@@ -27,8 +28,6 @@ Before running the application, make sure the following are installed:
 - MySQL Workbench
 - A text or code editor of your choice
 - A modern web browser such as Google Chrome, Safari, etc.
-
-Visual Studio Code was used to develop and edit the project files, but any text editor may be used.
 
 ## Database Setup
 
@@ -100,11 +99,12 @@ The application allows users to:
 
 - View customer records
 - Search customers by first name, last name, or full name
-- Add new customers
+- Add new customers, accounts, and loans
 - Update existing customer information
-- View account records
-- Add new accounts
+- View account and loan records
 - Update account information
+- View customer transactions
+- View bank branches and their employees
 - View a customer accounts summary using a JOIN query
 - View an account summary report using GROUP BY, COUNT, and SUM
 - Validate user input
