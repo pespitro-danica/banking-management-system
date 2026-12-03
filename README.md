@@ -6,6 +6,23 @@ The Banking Management System is a web application that uses a MySQL database to
 information including customers, accounts, transactions, loans, employees, and branches. Users can view banking records through a web interface directly entering SQL commands. The application supports searching, updating, JOIN queries, and
 summary reports.
 
+## Application Features
+
+The application allows users to:
+
+- View customer records
+- Search customers by first name, last name, or full name
+- Add new customers, accounts, and loans
+- Update existing customer information
+- View account and loan records
+- Update account information
+- View customer transactions
+- View bank branches and their employees
+- View a customer accounts summary using a JOIN query
+- View an account summary report using GROUP BY, COUNT, and SUM
+- Validate user input
+- Handle duplicate customer email addresses and other invalid input
+
 ## Technologies Used
 
 - JavaScript
@@ -28,6 +45,11 @@ Before running the application, make sure the following are installed:
 - MySQL Workbench
 - A text or code editor of your choice
 - A modern web browser such as Google Chrome, Safari, etc.
+
+## Database Files
+This project includes two SQL files used to recreate the databse:
+- `schema.sql` - Creates the `banking_system` database and all required tables, primary keys, foreign keys, and constraints.
+- `sample_data.sql` - Inserts the sample customer, account, transaction, loan, employee, and branch records used by the application.
 
 ## Database Setup
 
@@ -93,19 +115,3 @@ http://localhost:3000
 
 The application was tested locally on Windows using Google Chrome.
 
-## Application Features
-
-The application allows users to:
-
-- View customer records
-- Search customers by first name, last name, or full name
-- Add new customers, accounts, and loans
-- Update existing customer information
-- View account and loan records
-- Update account information
-- View customer transactions
-- View bank branches and their employees
-- View a customer accounts summary using a JOIN query
-- View an account summary report using GROUP BY, COUNT, and SUM
-- Validate user input
-- Handle duplicate customer email addresses and other invalid input
