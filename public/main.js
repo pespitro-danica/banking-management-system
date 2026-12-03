@@ -31,7 +31,7 @@ const displayCustomers = () => {
       <td>${customer.first_name}</td>
       <td>${customer.last_name}</td>
       <td>${birthDate}</td>
-      <td>${customer.phone_number}</td>
+      <td class="text-nowrap">${customer.phone_number}</td>
       <td>${customer.email}</td>
       <td>${customer.address}</td>
       <td>
@@ -863,6 +863,43 @@ async function selectAccountSummary() {
 }
 
 // function to select account summary report
+async function selectCustomerAccounts() {
+  // use try... catch... to catch error
+  try {
+    console.log('try to select customer accounts summary');
+    // GET all todos from "http://localhost:3000/customers"
+    const response = await fetch('/customer-accounts', {
+      // const response = await fetch("/todos", {
+      method: 'GET',
+      headers: { 'Content-Type': 'application/json' },
+    });
+    // connect to heroku, remove localhost:port
+    // const response = await fetch("/todos")
+    const customerAccounts = await response.json();
+
+    const table = document.querySelector("#customer-account-table");
+
+
+  let tableHTML = '';
+
+  customerAccounts.map((account) => {
+    tableHTML += `
+      <tr>
+        <td>${account.first_name} ${account.last_name}</td>
+        <td>${account.account_id}</td>
+        <td>${account.account_type}</td>
+        <td>${account.balance}</td>
+      </tr>
+    `;
+  });
+
+  table.innerHTML = tableHTML;
+  } catch (err) {
+    console.log(err.message);
+  }
+}
+
+// function to select branch and employees table
 async function selectBranchEmployees() {
   // use try... catch... to catch error
   try {
