@@ -317,8 +317,8 @@ app.post('/loans', async (req, res) => {
 
     // new loan input validation
     if (!loan_type || 
-        !loan_amount === '' ||
-        !interest_rate === '' || 
+        loan_amount === '' ||
+        interest_rate === '' || 
         !start_date || 
         !status || 
         !customer_id ||
@@ -377,8 +377,8 @@ app.post('/loans', async (req, res) => {
 //update loan status by id
 app.put('/loans/:id', async (req, res) => {
   try {
-    const { status } = req.params;
-    const { loanId } = req.body;
+    const { id } = req.params;
+    const { status } = req.body;
 
     if (status !== 'Active' && status !== 'Paid') {
       return res.status(400).json({
@@ -390,7 +390,7 @@ app.put('/loans/:id', async (req, res) => {
       `UPDATE LOAN 
       SET status = ?
       WHERE loan_id = ?`,
-    [status, loanId]
+    [status, id]
     );
     // console.log("update todo ", updateTodo);
     res.json(updateLoan);

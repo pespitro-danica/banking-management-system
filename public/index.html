@@ -203,6 +203,7 @@
                           <th>Status</th>
                           <th>Employee</th>
                           <th>Branch</th>
+                          <th>Edit</th>
                         </tr>
                       </thead>
 
@@ -738,6 +739,64 @@
               onclick="insertLoan()"
             >
               Add Loan
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- end of model -->
+
+    <!-- the popup modal, used to edit loan info: status  -->
+    <div
+      class="modal fade"
+      id="edit-loan-modal"
+      tabindex="-1"
+      aria-labelledby="editLoanLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="editLoanLabel">Edit Loan Status</h5>
+            <button
+              type="button"
+              class="close"
+              data-dismiss="modal"
+              aria-label="Close"
+            >
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+          
+          <div class="modal-body">
+            <input
+              type="hidden"
+              class="form-control mb-2"
+              id="edit-loan-id"
+            />
+             
+            <select class="form-control mb-2" id="edit-loan-status">
+              <option value="Active">Active</option>
+              <option value="Paid">Paid</option>
+            </select>
+          </div>
+
+          <div class="modal-footer">
+            <button 
+              type="button"
+              class="btn btn-secondary"
+              id="close-edit-loan"
+              data-dismiss="modal"
+            >
+              Cancel
+            </button>
+
+            <button 
+              type="button"
+              class="btn btn-primary"
+              id="save-loan-changes"
+            >
+              Save Changes
             </button>
           </div>
         </div>

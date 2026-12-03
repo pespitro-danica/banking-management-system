@@ -481,11 +481,9 @@ async function loadBranches() {
     const branches = await response.json();
     const branchDropdown = document.querySelector("#account-branch-id");
     const editBranchDropdown = document.querySelector("#edit-account-branch-id");
-    const loanBranchDropdown = document.querySelector("#loan-branch-id");
 
     branchDropdown.innerHTML = '<option value="">Select Branch</option>';
     editBranchDropdown.innerHTML = '<option value="">Select Branch</option>';
-    loanBranchDropdown.innerHTML = '<option value="">Select Branch</option>';
 
     branches.map((branch) => {
       const option = `
@@ -496,7 +494,6 @@ async function loadBranches() {
 
         branchDropdown.innerHTML += option;
         editBranchDropdown.innerHTML += option;
-        loanBranchDropdown.innerHTML += option;
     });
 
     // setAccounts(jsonData);
@@ -615,11 +612,64 @@ async function selectLoans() {
         <td>${loan.status}</td>
         <td>${loan.employee_first_name} ${loan.employee_last_name}</td>
         <td>${loan.branch_name}</td>
+        <td>
+          <button
+            class="btn btn-warning"
+            onclick="editLoan(${loan.loan_id}, '${loan.status}')"
+          >
+            Edit
+          </button>
+        </td>
       </tr>
     `;
   });
 
   table.innerHTML = tableHTML;
+  } catch (err) {
+    console.log(err.message);
+  }
+}
+
+// update loan info
+const editLoan = (id, status) => {
+  console.log('Edit clicked for loan: ', id);
+
+  document.querySelector('#edit-loan-id').value = id;
+  document.querySelector('#edit-loan-status').value = status;
+
+  $('#edit-loan-modal').modal('show');
+
+  document.querySelector('#save-loan-changes').addEventListener('click', function () {
+      updateLoan(id);
+    });
+};
+
+// function to update loan info
+async function updateLoan(id) {
+  console.log('Updating loan:', id);
+
+  // read the todo description from input
+  const status = document.querySelector('#edit-loan-status').value;
+
+  // use try... catch... to catch error
+  try {
+    // insert new todo to "http://localhost:3000/todos", with "POST" method
+    const body = { 
+      status: status
+    };
+
+    console.log(body);
+
+    // connect to heroku, remove localhost:port
+    await fetch(`/loans/${id}`, {
+      // const response = await fetch("/todos", {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    });
+
+    selectLoans();
+    document.querySelector('#close-edit-loan').click();
   } catch (err) {
     console.log(err.message);
   }
