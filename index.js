@@ -489,6 +489,34 @@ app.get('/loans', async (req, res) => {
   }
 });
 
+// LEFT JOIN view -> customer accounts summary
+app.get('/customers/:id/transactions', async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    const customerTransactions = await dao.run(
+      `SELECT
+              ACCOUNT.account_id,
+              ACCOUNT.account_type,
+              ACCOUNT.balance,
+              TRANSACTION.transaction_id,
+              TRANSACTION.transaction_type,
+              TRANSACTION.amount,
+              TRANSACTION.transaction_date,
+              TRANSACTION.description
+      FROM ACCOUNT
+      LEFT JOIN TRANSACTION
+          ON ACCOUNT.account_id = TRANSACTION.account_id
+      WHERE ACCOUNT.customer_id = ?
+      ORDER BY ACCOUNT.account_id, TRANSACTION.transaction_date DESC`, [id]
+    );
+
+    res.json(customerTransactions);
+  } catch (err) {
+    console.log(err.message);
+  }
+});
+
 const dao = new AppDAO();
 app.listen(3000, () => {
   console.log('server has started on port 3000');

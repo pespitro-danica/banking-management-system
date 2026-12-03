@@ -45,6 +45,17 @@ const displayCustomers = () => {
         Edit
       </button>
       </td>
+      <td>
+      <button
+        class="btn btn-info"
+        type="button"
+        data-toggle="modal"
+        data-target="#customer-transactions-modal"
+        onclick="viewCustomerTransactions(${customer.customer_id}, '${customer.first_name} ${customer.last_name}')"
+      >
+        View Transactions
+      </button>
+      </td>
     </tr>`;
   });
   customerTable.innerHTML = tableHTML;
@@ -543,33 +554,41 @@ async function loadCustomers() {
   }
 }
 
-// function to select all customer accounts
-async function selectCustomerAccounts() {
+// function to view transactions
+async function viewCustomerTransactions(id, customerName) {
   // use try... catch... to catch error
   try {
-    console.log('try to select customer accounts');
+    console.log('Biewing transactions for customer: ', id);
     // GET all todos from "http://localhost:3000/customers"
-    const response = await fetch('/customer-accounts', {
+    const response = await fetch(`/customers/${id}/transactions`, {
       // const response = await fetch("/todos", {
       method: 'GET',
       headers: { 'Content-Type': 'application/json' },
     });
     // connect to heroku, remove localhost:port
     // const response = await fetch("/todos")
-    const customerAccounts = await response.json();
+    const transactions = await response.json();
+    console.log('Transactions returned:', transactions);
 
-    const table = document.querySelector("#customer-account-table");
+    document.querySelector('#transaction-customer-name').innerText =
+      customerName;
 
+    const table = document.querySelector("#transaction-table");
 
   let tableHTML = '';
 
-  customerAccounts.map((account) => {
+  transactions.map((transaction) => {
+    const transactionDate = transaction.transaction_date ? new Date(transaction.transaction_date).toLocaleDateString() : '';
     tableHTML += `
       <tr>
-        <td>${account.first_name} ${account.last_name}</td>
-        <td>${account.account_id}</td>
-        <td>${account.account_type}</td>
-        <td>${account.balance}</td>
+        <td>${transaction.account_id}</td>
+        <td>${transaction.account_type}</td>
+        <td>${transaction.balance}</td>
+        <td>${transaction.transaction_id || ''}</td>
+        <td>${transaction.transaction_type || ''}</td>
+        <td>${transaction.amount || ''}</td>
+        <td>${transactionDate}</td>
+        <td>${transaction.description || ''}</td>
       </tr>
     `;
   });
@@ -579,6 +598,7 @@ async function selectCustomerAccounts() {
     console.log(err.message);
   }
 }
+    
 
 // function to select all loans
 async function selectLoans() {
